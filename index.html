@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#071b18">
+<title>Merry Christmas</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#174438 0%,#09251f 48%,#030d11 100%);font-family:Georgia,"Times New Roman",serif;color:#fff}
+.scene{position:relative;width:min(100vw,520px);height:100vh;max-height:900px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+h1{position:absolute;top:7%;margin:0;font-size:clamp(25px,7vw,42px);letter-spacing:.18em;color:#f8e7ae;text-shadow:0 0 12px #ffdf78,0 0 28px #e6a52d;animation:titleGlow 2s ease-in-out infinite alternate}
+.tree{position:relative;width: min(78vw,360px);height:min(68vh,570px);margin-top:50px;filter:drop-shadow(0 12px 18px #0008)}
+.layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-color:transparent;border-right-color:transparent;border-bottom-color:#087447;filter:drop-shadow(0 4px 3px #001b12)}
+.l1{top:12%;border-left-width:75px;border-right-width:75px;border-bottom-width:145px}
+.l2{top:29%;border-left-width:112px;border-right-width:112px;border-bottom-width:190px;border-bottom-color:#08613d}
+.l3{top:48%;border-left-width:150px;border-right-width:150px;border-bottom-width:210px;border-bottom-color:#064d34}
+.trunk{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);width:43px;height:65px;background:linear-gradient(90deg,#542b18,#9b5a2b,#4a2415);border-radius:4px}
+.star{position:absolute;z-index:4;top:1%;left:50%;transform:translateX(-50%);font-size:58px;color:#ffe77b;text-shadow:0 0 8px #fff,0 0 22px #ffd33d,0 0 45px #ff9d00;animation:twinkle 1.4s ease-in-out infinite alternate}
+.ornament{position:absolute;z-index:3;width:13px;height:13px;border-radius:50%;box-shadow:0 0 12px currentColor,0 0 22px currentColor;animation:blink 1.5s infinite alternate}
+.red{background:#ff425b;color:#ff425b}.gold{background:#ffdf64;color:#ffdf64}.blue{background:#61d9ff;color:#61d9ff}.pink{background:#ff8bd7;color:#ff8bd7}
+.gifts{position:absolute;bottom:7%;display:flex;gap:14px;align-items:end}
+.gift{position:relative;width:48px;height:42px;background:#bd263b;border:2px solid #e8b65c;box-shadow:0 5px 12px #0008}
+.gift:before{content:"";position:absolute;left:18px;top:0;width:8px;height:100%;background:#f4d36e}
+.gift:after{content:"";position:absolute;left:11px;top:-13px;width:22px;height:13px;border:5px solid #f4d36e;border-radius:50% 50% 0 50%;transform:rotate(-12deg)}
+.gift:nth-child(2){width:39px;height:34px;background:#1769a1}.gift:nth-child(2):before{left:14px}
+.snow{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 7px #fff}
+.message{position:absolute;bottom:3%;font-size:12px;letter-spacing:.28em;color:#d7e9df;text-shadow:0 0 9px #fff8}
+@keyframes twinkle{from{transform:translateX(-50%) scale(.88) rotate(-8deg)}to{transform:translateX(-50%) scale(1.12) rotate(8deg)}}
+@keyframes blink{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.8)}}
+@keyframes titleGlow{from{text-shadow:0 0 8px #ffdf78}to{text-shadow:0 0 16px #fff,0 0 36px #e6a52d}}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main class="scene" aria-label="发光圣诞树和飘雪动画">
+<h1>MERRY CHRISTMAS</h1>
+<div class="tree">
+<div class="star">★</div><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><div class="trunk"></div>
+<div class="ornament red" style="left:43%;top:29%"></div><div class="ornament gold" style="left:60%;top:38%;animation-delay:.4s"></div><div class="ornament blue" style="left:32%;top:47%;animation-delay:.8s"></div><div class="ornament pink" style="left:68%;top:56%;animation-delay:.2s"></div><div class="ornament gold" style="left:47%;top:63%;animation-delay:1s"></div><div class="ornament red" style="left:23%;top:67%;animation-delay:.6s"></div><div class="ornament blue" style="left:76%;top:73%;animation-delay:1.2s"></div><div class="ornament pink" style="left:39%;top:80%;animation-delay:.3s"></div><div class="ornament gold" style="left:58%;top:86%;animation-delay:.9s"></div>
+</div>
+<div class="gifts"><div class="gift"></div><div class="gift"></div><div class="gift"></div></div>
+<div class="message">WISH YOU A WARM & JOYFUL HOLIDAY</div>
+</main>
+<script>
+for(let i=0;i<65;i++){const s=document.createElement('i');s.className='snow';s.textContent=Math.random()>.45?'•':'❄';s.style.left=Math.random()*100+'%';s.style.fontSize=(7+Math.random()*13)+'px';s.style.animationDuration=(6+Math.random()*11)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.setProperty('--drift',(-45+Math.random()*90)+'px');document.body.appendChild(s)}
+</script>
+</body>
+</html>
