@@ -24,6 +24,26 @@ h1{position:absolute;z-index:2;top:7%;margin:0;font-size:clamp(23px,6.8vw,40px);
 .snow{position:absolute;z-index:1;top:-15px;color:#fff;opacity:.7;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 7px #fff}
 @keyframes titleGlow{from{text-shadow:0 0 8px #ffdf9a}to{text-shadow:0 0 17px #fff,0 0 34px #e6a52d}}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.snowman{position:absolute;z-index:2;bottom:13%;width:54px;height:91px;filter:drop-shadow(0 4px 5px #0008);pointer-events:none}
+.snowman-left{left:5%}.snowman-right{right:5%;transform:scale(.82);transform-origin:bottom center}
+.snowman i{position:absolute;display:block}
+.snowman .body{width:48px;height:48px;left:3px;bottom:0;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff 0 12%,#dcecf3 72%,#9fb9c8 100%)}
+.snowman .head{width:34px;height:34px;left:10px;bottom:40px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff 0 10%,#eaf5f8 72%,#a9c2d0 100%)}
+.snowman .hat{z-index:2;width:31px;height:7px;left:11px;bottom:71px;background:#9d263c;border-radius:3px}
+.snowman .hat:before{content:"";position:absolute;width:20px;height:19px;left:5px;bottom:5px;background:#b83249;border-radius:4px 4px 0 0}
+.snowman .scarf{z-index:3;width:34px;height:6px;left:10px;bottom:40px;background:#c52f49;border-radius:4px}
+.snowman .scarf:after{content:"";position:absolute;width:7px;height:18px;left:21px;top:3px;background:#c52f49;border-radius:0 0 3px 3px}
+.snowman .nose{z-index:3;left:26px;bottom:53px;width:0;height:0;border-top:3px solid transparent;border-bottom:3px solid transparent;border-left:12px solid #ef9a36}
+.snowman .eyes{z-index:3;left:19px;bottom:63px;width:3px;height:3px;border-radius:50%;background:#243746;box-shadow:10px 0 #243746}
+.snowman .buttons{z-index:3;left:26px;bottom:24px;width:4px;height:4px;border-radius:50%;background:#34495a;box-shadow:0 -10px #34495a,0 10px #34495a}
+.page-buttons{position:absolute;z-index:5;bottom:6.5%;left:50%;transform:translateX(-50%);display:flex;gap:10px;white-space:nowrap}
+.page-buttons button{border:1px solid #f5d58a;background:#102b3bdc;color:#fff0c4;border-radius:22px;padding:9px 14px;font-size:13px;box-shadow:0 0 13px #f2c66b55}
+#glitchOverlay{display:none;position:fixed;z-index:99;inset:0;background:#000;align-items:center;justify-content:center;font-family:monospace;overflow:hidden}
+#glitchOverlay.active{display:flex}#glitchOverlay.white{background:#fff}#glitchOverlay.glitch{background:#050505;color:#fff}
+#glitchText{font-size:clamp(18px,5vw,34px);font-weight:bold;letter-spacing:.12em;text-align:center;max-width:95vw;overflow-wrap:anywhere}
+#glitchOverlay.glitch #glitchText{animation:glitchJitter .08s steps(2) infinite;text-shadow:3px 0 #f00,-3px 0 #0ff}
+@keyframes glitchJitter{0%{transform:translate(2px,-1px) skewX(4deg)}50%{transform:translate(-2px,1px) skewX(-4deg)}100%{transform:translate(1px,2px)}}
+@media(max-width:390px){.snowman-left{left:2%}.snowman-right{right:2%}.page-buttons{bottom:6%}.page-buttons button{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){h1{animation:none}}
 </style>
 </head>
@@ -33,6 +53,11 @@ h1{position:absolute;z-index:2;top:7%;margin:0;font-size:clamp(23px,6.8vw,40px);
 <canvas id="treeCanvas"></canvas>
 <div class="gifts"><div class="gift"></div><div class="gift"></div><div class="gift"></div></div>
 <div class="message">WISH YOU A WARM & JOYFUL HOLIDAY</div>
+<div class="snowman snowman-left" aria-hidden="true"><i class="hat"></i><i class="head"></i><i class="body"></i><i class="scarf"></i><i class="nose"></i><i class="eyes"></i><i class="buttons"></i></div>
+<div class="snowman snowman-right" aria-hidden="true"><i class="hat"></i><i class="head"></i><i class="body"></i><i class="scarf"></i><i class="nose"></i><i class="eyes"></i><i class="buttons"></i></div>
+<div class="page-buttons"><button id="musicBtn" type="button">♫ 开启音乐</button><button id="glitchBtn" type="button">✦ 圣诞惊喜</button></div>
+<audio id="bgMusic" src="./Jingle%20Bells(Album%20Version)-Children%E2%80%99s%20Christmas%20Favorites.mp3" preload="auto" loop></audio>
+<div id="glitchOverlay" aria-hidden="true"><div id="glitchText"></div></div>
 </main>
 <script>
 (() => {
@@ -126,6 +151,18 @@ for(let i=0;i<65;i++){
   s.style.animationDuration=(7+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*17)+'s';
   s.style.setProperty('--drift',(-35+Math.random()*70)+'px');document.body.appendChild(s);
 }
+const musicBtn=document.getElementById('musicBtn'),bgMusic=document.getElementById('bgMusic');
+async function tryMusic(){try{await bgMusic.play();musicBtn.textContent='♫ 关闭音乐';}catch(e){musicBtn.textContent='♫ 点击开启音乐';}}
+tryMusic();window.addEventListener('load',tryMusic,{once:true});document.addEventListener('WeixinJSBridgeReady',tryMusic,false);
+musicBtn.addEventListener('click',async()=>{if(bgMusic.paused){await tryMusic();}else{bgMusic.pause();musicBtn.textContent='♫ 开启音乐';}});
+const glitchBtn=document.getElementById('glitchBtn'),overlay=document.getElementById('glitchOverlay'),glitchText=document.getElementById('glitchText');
+let effectRunning=false;
+glitchBtn.addEventListener('click',()=>{
+ if(effectRunning)return;effectRunning=true;glitchBtn.disabled=true;overlay.className='active';glitchText.textContent='';
+ setTimeout(()=>{overlay.className='active white';},2000);
+ setTimeout(()=>{overlay.className='active glitch';glitchText.textContent='▓▒░ 404 // MERRY_XMAS // 圣诞信号异常 ░▒▓';},5000);
+ setTimeout(()=>{overlay.className='';glitchText.textContent='';effectRunning=false;glitchBtn.disabled=false;},8000);
+});
 new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(frame);
 })();
 </script>
