@@ -59,14 +59,14 @@ function build(){
     const hue=Math.random();
     let color=colors[Math.floor(Math.random()*colors.length)];
     if(hue<.38)color=colors[Math.random()<.65?0:1];
-    particles.push({t,angle,radius,x,y,z,color,size:.55+Math.random()*1.05,phase:Math.random()*6.28,speed:(Math.random()-.5)*.22,twinkle:Math.random()*.8+.25,orbit:Math.random()*6.28});
+    particles.push({t,angle,radius,x,y,z,color,size:.72+Math.random()*1.15,phase:Math.random()*6.28,speed:(Math.random()-.5)*.22,twinkle:Math.random()*.8+.25,orbit:Math.random()*6.28});
   }
   // Fine spiral strands trace the tree's silhouette and make the cone read clearly.
   for(let strand=0;strand<5;strand++){
     const turns=2.1+strand*.12,steps=155;
     for(let j=0;j<steps;j++){
       const t=.035+j/steps*.94,angle=t*turns*Math.PI*2+strand*1.25;
-      particles.push({t,angle,radius:.035+.455*t,x:cx,y:top+t*H,z:Math.sin(angle),color:['#ffe7a1','#7fe8c1','#8bdfff','#ff9bb1','#d6b0ff'][strand],size:.65+Math.random()*.65,phase:Math.random()*6.28,speed:.025,twinkle:.7+Math.random()*.3,orbit:Math.random()*6.28});
+      particles.push({t,angle,radius:.035+.455*t,x:cx,y:top+t*H,z:Math.sin(angle),color:['#ffe7a1','#7fe8c1','#8bdfff','#ff9bb1','#d6b0ff'][strand],size:.78+Math.random()*.72,phase:Math.random()*6.28,speed:.025,twinkle:.7+Math.random()*.3,orbit:Math.random()*6.28});
     }
   }
 }
@@ -85,6 +85,23 @@ function frame(time){
   const glow=ctx.createRadialGradient(cx,h*.49,2,cx,h*.49,H*.75);
   glow.addColorStop(0,'rgba(66,190,151,.12)');glow.addColorStop(1,'rgba(20,100,120,0)');
   ctx.fillStyle=glow;ctx.fillRect(0,top-25,w,H+55);
+  // Slim, softly blurred wooden trunk runs upward behind the particles.
+  // Keeping it behind the particle pass prevents it from covering the lights.
+  const trunkBaseW=Math.max(10,w*.027),trunkTopW=Math.max(3,w*.009);
+  const trunkTop=top+5,trunkBottom=base+4;
+  ctx.save();
+  ctx.shadowColor='rgba(190,125,75,.42)';ctx.shadowBlur=9;
+  const trunkGrad=ctx.createLinearGradient(cx-trunkBaseW/2,0,cx+trunkBaseW/2,0);
+  trunkGrad.addColorStop(0,'rgba(73,39,25,.48)');
+  trunkGrad.addColorStop(.5,'rgba(190,125,82,.62)');
+  trunkGrad.addColorStop(1,'rgba(73,39,25,.48)');
+  ctx.fillStyle=trunkGrad;
+  ctx.beginPath();
+  ctx.moveTo(cx-trunkTopW/2,trunkTop);
+  ctx.lineTo(cx+trunkTopW/2,trunkTop);
+  ctx.lineTo(cx+trunkBaseW/2,trunkBottom);
+  ctx.lineTo(cx-trunkBaseW/2,trunkBottom);
+  ctx.closePath();ctx.fill();ctx.restore();
   for(const p of particles){
     const a=p.angle+time*.00011*p.speed*9;
     const t=p.t;
@@ -100,17 +117,10 @@ function frame(time){
     ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
   }
   ctx.globalAlpha=1;ctx.shadowBlur=0;
-  // Wooden trunk is the only solid part of the tree.
-  const trunkW=Math.max(22,w*.065),trunkH=Math.max(43,h*.075);
-  const grad=ctx.createLinearGradient(cx-trunkW/2,0,cx+trunkW/2,0);
-  grad.addColorStop(0,'#482719');grad.addColorStop(.48,'#a86a3a');grad.addColorStop(1,'#482719');
-  ctx.fillStyle=grad;ctx.fillRect(cx-trunkW/2,base-2,trunkW,trunkH);
-  ctx.strokeStyle='rgba(255,210,150,.25)';ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(cx-4,base+5);ctx.lineTo(cx-4,base+trunkH-5);ctx.stroke();
   drawStar(cx,top-9,time);
   requestAnimationFrame(frame);
 }
-for(let i=0;i<52;i++){
+for(let i=0;i<65;i++){
   const s=document.createElement('i');s.className='snow';s.textContent=Math.random()>.5?'•':'❄';
   s.style.left=Math.random()*100+'%';s.style.fontSize=(7+Math.random()*11)+'px';
   s.style.animationDuration=(7+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*17)+'s';
