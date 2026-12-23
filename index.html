@@ -3,47 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#071b18">
+<meta name="theme-color" content="#07121f">
 <title>Merry Christmas</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#174438 0%,#09251f 48%,#030d11 100%);font-family:Georgia,"Times New Roman",serif;color:#fff}
-.scene{position:relative;width:min(100vw,520px);height:100vh;max-height:900px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
-h1{position:absolute;top:7%;margin:0;font-size:clamp(25px,7vw,42px);letter-spacing:.18em;color:#f8e7ae;text-shadow:0 0 12px #ffdf78,0 0 28px #e6a52d;animation:titleGlow 2s ease-in-out infinite alternate}
-.tree{position:relative;width: min(78vw,360px);height:min(68vh,570px);margin-top:50px;filter:drop-shadow(0 12px 18px #0008)}
-.layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-color:transparent;border-right-color:transparent;border-bottom-color:#087447;filter:drop-shadow(0 4px 3px #001b12)}
-.l1{top:12%;border-left-width:75px;border-right-width:75px;border-bottom-width:145px}
-.l2{top:29%;border-left-width:112px;border-right-width:112px;border-bottom-width:190px;border-bottom-color:#08613d}
-.l3{top:48%;border-left-width:150px;border-right-width:150px;border-bottom-width:210px;border-bottom-color:#064d34}
-.trunk{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);width:43px;height:65px;background:linear-gradient(90deg,#542b18,#9b5a2b,#4a2415);border-radius:4px}
-.star{position:absolute;z-index:4;top:1%;left:50%;transform:translateX(-50%);font-size:58px;color:#ffe77b;text-shadow:0 0 8px #fff,0 0 22px #ffd33d,0 0 45px #ff9d00;animation:twinkle 1.4s ease-in-out infinite alternate}
-.ornament{position:absolute;z-index:3;width:13px;height:13px;border-radius:50%;box-shadow:0 0 12px currentColor,0 0 22px currentColor;animation:blink 1.5s infinite alternate}
-.red{background:#ff425b;color:#ff425b}.gold{background:#ffdf64;color:#ffdf64}.blue{background:#61d9ff;color:#61d9ff}.pink{background:#ff8bd7;color:#ff8bd7}
-.gifts{position:absolute;bottom:7%;display:flex;gap:14px;align-items:end}
-.gift{position:relative;width:48px;height:42px;background:#bd263b;border:2px solid #e8b65c;box-shadow:0 5px 12px #0008}
-.gift:before{content:"";position:absolute;left:18px;top:0;width:8px;height:100%;background:#f4d36e}
-.gift:after{content:"";position:absolute;left:11px;top:-13px;width:22px;height:13px;border:5px solid #f4d36e;border-radius:50% 50% 0 50%;transform:rotate(-12deg)}
-.gift:nth-child(2){width:39px;height:34px;background:#1769a1}.gift:nth-child(2):before{left:14px}
-.snow{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 7px #fff}
-.message{position:absolute;bottom:3%;font-size:12px;letter-spacing:.28em;color:#d7e9df;text-shadow:0 0 9px #fff8}
-@keyframes twinkle{from{transform:translateX(-50%) scale(.88) rotate(-8deg)}to{transform:translateX(-50%) scale(1.12) rotate(8deg)}}
-@keyframes blink{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.8)}}
-@keyframes titleGlow{from{text-shadow:0 0 8px #ffdf78}to{text-shadow:0 0 16px #fff,0 0 36px #e6a52d}}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 43%,#183c49 0%,#0a1d2b 48%,#030913 100%);font-family:Georgia,"Times New Roman",serif;color:#fff}
+.scene{position:relative;width:min(100vw,560px);height:100dvh;max-height:950px;margin:auto;overflow:hidden;display:flex;align-items:center;justify-content:center}
+h1{position:absolute;z-index:2;top:7%;margin:0;font-size:clamp(23px,6.8vw,40px);letter-spacing:.16em;color:#fff0c4;text-shadow:0 0 12px #ffd77a,0 0 30px #d98d37;animation:titleGlow 2.8s ease-in-out infinite alternate;white-space:nowrap}
+#treeCanvas{position:absolute;inset:0;width:100%;height:100%}
+.gifts{position:absolute;z-index:2;bottom:8%;display:flex;gap:13px;align-items:end;filter:drop-shadow(0 6px 9px #0009)}
+.gift{position:relative;width:43px;height:37px;background:linear-gradient(120deg,#9c243e,#e34a60);border:1px solid #f3c66b}
+.gift:before{content:"";position:absolute;left:17px;top:0;width:7px;height:100%;background:#f6d77d}
+.gift:after{content:"";position:absolute;left:10px;top:-12px;width:19px;height:12px;border:4px solid #f6d77d;border-radius:50% 50% 0 50%;transform:rotate(-12deg)}
+.gift:nth-child(2){width:36px;height:31px;background:linear-gradient(120deg,#145a82,#278eb0)}
+.gift:nth-child(2):before{left:14px}
+.gift:nth-child(3){width:48px;height:40px;background:linear-gradient(120deg,#9c7130,#e2b44f)}
+.gift:nth-child(3):before{left:19px;background:#fff0bb}
+.message{position:absolute;z-index:2;bottom:3%;font-size:10px;letter-spacing:.25em;color:#d9e8ee;text-shadow:0 0 10px #fff8;text-align:center}
+.snow{position:absolute;z-index:1;top:-15px;color:#fff;opacity:.7;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 7px #fff}
+@keyframes titleGlow{from{text-shadow:0 0 8px #ffdf9a}to{text-shadow:0 0 17px #fff,0 0 34px #e6a52d}}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
 </style>
 </head>
 <body>
-<main class="scene" aria-label="发光圣诞树和飘雪动画">
+<main class="scene" aria-label="由彩色发光粒子组成的圣诞树">
 <h1>MERRY CHRISTMAS</h1>
-<div class="tree">
-<div class="star">★</div><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><div class="trunk"></div>
-<div class="ornament red" style="left:43%;top:29%"></div><div class="ornament gold" style="left:60%;top:38%;animation-delay:.4s"></div><div class="ornament blue" style="left:32%;top:47%;animation-delay:.8s"></div><div class="ornament pink" style="left:68%;top:56%;animation-delay:.2s"></div><div class="ornament gold" style="left:47%;top:63%;animation-delay:1s"></div><div class="ornament red" style="left:23%;top:67%;animation-delay:.6s"></div><div class="ornament blue" style="left:76%;top:73%;animation-delay:1.2s"></div><div class="ornament pink" style="left:39%;top:80%;animation-delay:.3s"></div><div class="ornament gold" style="left:58%;top:86%;animation-delay:.9s"></div>
-</div>
+<canvas id="treeCanvas"></canvas>
 <div class="gifts"><div class="gift"></div><div class="gift"></div><div class="gift"></div></div>
 <div class="message">WISH YOU A WARM & JOYFUL HOLIDAY</div>
 </main>
 <script>
-for(let i=0;i<65;i++){const s=document.createElement('i');s.className='snow';s.textContent=Math.random()>.45?'•':'❄';s.style.left=Math.random()*100+'%';s.style.fontSize=(7+Math.random()*13)+'px';s.style.animationDuration=(6+Math.random()*11)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.setProperty('--drift',(-45+Math.random()*90)+'px');document.body.appendChild(s)}
+(() => {
+const canvas=document.getElementById('treeCanvas'),ctx=canvas.getContext('2d');
+let w=0,h=0,dpr=1,particles=[],last=0;
+const colors=['#69e6a5','#b5ffd9','#ffe08a','#ffbd55','#ff647c','#83dfff','#d49aff','#fff4d6'];
+function resize(){
+  const r=canvas.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  build();
+}
+function build(){
+  particles=[];
+  const cx=w/2,top=h*.205,base=h*.735,H=base-top;
+  const count=Math.max(620,Math.min(1050,Math.floor(w*1.8)));
+  for(let i=0;i<count;i++){
+    const t=Math.random()*.98+.015;
+    const angle=Math.random()*Math.PI*2;
+    const radius=(.025+.46*t)*Math.sqrt(Math.random());
+    const depth=Math.cos(angle);
+    const x=cx+Math.cos(angle)*radius*Math.min(w*.78,H*.78);
+    const y=top+t*H;
+    const z=Math.sin(angle);
+    const hue=Math.random();
+    let color=colors[Math.floor(Math.random()*colors.length)];
+    if(hue<.38)color=colors[Math.random()<.65?0:1];
+    particles.push({t,angle,radius,x,y,z,color,size:.55+Math.random()*1.05,phase:Math.random()*6.28,speed:(Math.random()-.5)*.22,twinkle:Math.random()*.8+.25,orbit:Math.random()*6.28});
+  }
+  // Fine spiral strands trace the tree's silhouette and make the cone read clearly.
+  for(let strand=0;strand<5;strand++){
+    const turns=2.1+strand*.12,steps=155;
+    for(let j=0;j<steps;j++){
+      const t=.035+j/steps*.94,angle=t*turns*Math.PI*2+strand*1.25;
+      particles.push({t,angle,radius:.035+.455*t,x:cx,y:top+t*H,z:Math.sin(angle),color:['#ffe7a1','#7fe8c1','#8bdfff','#ff9bb1','#d6b0ff'][strand],size:.65+Math.random()*.65,phase:Math.random()*6.28,speed:.025,twinkle:.7+Math.random()*.3,orbit:Math.random()*6.28});
+    }
+  }
+}
+function drawStar(cx,cy,time){
+  const pulse=1+Math.sin(time*.002)*.09;
+  ctx.save();ctx.translate(cx,cy);ctx.scale(pulse,pulse);
+  ctx.shadowBlur=28;ctx.shadowColor='#ffe8a0';ctx.fillStyle='#fff2bd';
+  ctx.beginPath();
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?7:17;const x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+  ctx.closePath();ctx.fill();ctx.restore();
+}
+function frame(time){
+  ctx.clearRect(0,0,w,h);
+  const cx=w/2,top=h*.205,base=h*.735,H=base-top;
+  // A soft atmospheric glow behind the particle tree.
+  const glow=ctx.createRadialGradient(cx,h*.49,2,cx,h*.49,H*.75);
+  glow.addColorStop(0,'rgba(66,190,151,.12)');glow.addColorStop(1,'rgba(20,100,120,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,top-25,w,H+55);
+  for(const p of particles){
+    const a=p.angle+time*.00011*p.speed*9;
+    const t=p.t;
+    const radius=(.025+.46*t)*Math.min(w*.78,H*.78)*(p.radius/(.025+.46*t));
+    const sway=Math.sin(time*.0007+p.phase)*1.5;
+    const x=cx+Math.cos(a)*radius+sway;
+    const y=top+t*H+Math.sin(time*.0009+p.orbit)*1.1;
+    const depth=.68+.32*(.5+.5*Math.sin(a));
+    const blink=.55+.45*(.5+.5*Math.sin(time*.002*p.twinkle+p.phase));
+    const size=p.size*(.82+.18*depth);
+    ctx.globalAlpha=blink*(.65+.35*depth);
+    ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=size>1.1?9:5;
+    ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;ctx.shadowBlur=0;
+  // Wooden trunk is the only solid part of the tree.
+  const trunkW=Math.max(22,w*.065),trunkH=Math.max(43,h*.075);
+  const grad=ctx.createLinearGradient(cx-trunkW/2,0,cx+trunkW/2,0);
+  grad.addColorStop(0,'#482719');grad.addColorStop(.48,'#a86a3a');grad.addColorStop(1,'#482719');
+  ctx.fillStyle=grad;ctx.fillRect(cx-trunkW/2,base-2,trunkW,trunkH);
+  ctx.strokeStyle='rgba(255,210,150,.25)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx-4,base+5);ctx.lineTo(cx-4,base+trunkH-5);ctx.stroke();
+  drawStar(cx,top-9,time);
+  requestAnimationFrame(frame);
+}
+for(let i=0;i<52;i++){
+  const s=document.createElement('i');s.className='snow';s.textContent=Math.random()>.5?'•':'❄';
+  s.style.left=Math.random()*100+'%';s.style.fontSize=(7+Math.random()*11)+'px';
+  s.style.animationDuration=(7+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*17)+'s';
+  s.style.setProperty('--drift',(-35+Math.random()*70)+'px');document.body.appendChild(s);
+}
+new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
