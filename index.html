@@ -41,8 +41,12 @@ h1{position:absolute;z-index:2;top:7%;margin:0;font-size:clamp(23px,6.8vw,40px);
 #glitchOverlay{display:none;position:fixed;z-index:99;inset:0;background:#000;align-items:center;justify-content:center;font-family:monospace;overflow:hidden}
 #glitchOverlay.active{display:flex}#glitchOverlay.white{background:#fff}#glitchOverlay.glitch{background:#050505;color:#fff}
 #glitchText{font-size:clamp(18px,5vw,34px);font-weight:bold;letter-spacing:.12em;text-align:center;max-width:95vw;overflow-wrap:anywhere}
-#glitchOverlay.glitch #glitchText{animation:glitchJitter .08s steps(2) infinite;text-shadow:3px 0 #f00,-3px 0 #0ff}
-@keyframes glitchJitter{0%{transform:translate(2px,-1px) skewX(4deg)}50%{transform:translate(-2px,1px) skewX(-4deg)}100%{transform:translate(1px,2px)}}
+#glitchOverlay.glitch{isolation:isolate}
+#glitchOverlay.glitch:before,#glitchOverlay.glitch:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.78;background-repeat:no-repeat;mix-blend-mode:screen}
+#glitchOverlay.glitch:before{background-image:radial-gradient(ellipse at 12% 24%,#8f0718 0 2px,transparent 3px),radial-gradient(ellipse at 14% 27%,#690713 0 9px,transparent 10px),radial-gradient(ellipse at 18% 22%,#a30d20 0 3px,transparent 4px),radial-gradient(ellipse at 83% 72%,#870b1a 0 3px,transparent 4px),radial-gradient(ellipse at 80% 76%,#640611 0 11px,transparent 12px),radial-gradient(ellipse at 87% 69%,#a30d20 0 2px,transparent 3px),radial-gradient(ellipse at 51% 12%,#790918 0 2px,transparent 3px)}
+#glitchOverlay.glitch:after{background-image:radial-gradient(ellipse at 12% 32%,#8b0a1b 0 1px,transparent 2px),radial-gradient(ellipse at 16% 35%,#720817 0 2px,transparent 3px),radial-gradient(ellipse at 78% 82%,#9b1020 0 2px,transparent 3px),radial-gradient(ellipse at 85% 78%,#710817 0 1px,transparent 2px),linear-gradient(105deg,transparent 0 13%,#700817 13.2% 13.5%,transparent 13.8% 100%),linear-gradient(75deg,transparent 0 82%,#710817 82.2% 82.5%,transparent 82.8% 100%)}
+#glitchOverlay.glitch #glitchText{position:relative;z-index:1;animation:glitchJitter .08s steps(2) infinite;text-shadow:7px 0 #f00,-7px 0 #0ff}
+@keyframes glitchJitter{0%{transform:translate(13px,-8px) rotate(1.8deg) skewX(13deg)}25%{transform:translate(-11px,7px) rotate(-2deg) skewX(-12deg)}50%{transform:translate(9px,12px) rotate(1.5deg) skewX(10deg)}75%{transform:translate(-14px,-6px) rotate(-1.5deg) skewX(-14deg)}100%{transform:translate(12px,5px) rotate(2deg) skewX(12deg)}}
 @media(max-width:390px){.snowman{bottom:8%;transform:scale(.72)}.snowman-left{left:1%}.snowman-right{right:1%}.page-buttons{top:15%;padding:0 9px;gap:8px}.page-buttons button{padding:8px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){h1{animation:none}}
 </style>
